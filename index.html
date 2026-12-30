@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ময়নামতি শাড়ি ঘর | Moynamoti Sharee Ghor</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #800020;
+      --secondary: #D4AF37;
+      --bg-light: #FAFAFA;
+      --text: #2B2B2B;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Hind Siliguri', sans-serif; }
+    body { background-color: var(--bg-light); color: var(--text); }
+
+    .announcement {
+      background: var(--primary); color: #fff; text-align: center;
+      padding: 8px 15px; font-size: 14px;
+    }
+
+    header {
+      background: #fff; padding: 15px 5%;
+      display: flex; justify-content: space-between; align-items: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+    .logo { font-size: 24px; font-weight: 700; color: var(--primary); }
+
+    .hero {
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+        url('https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1200&q=80');
+      background-size: cover; background-position: center;
+      height: 70vh; display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      text-align: center; color: #fff; padding: 0 20px;
+    }
+    .hero h1 { font-size: 38px; margin-bottom: 15px; color: var(--secondary); }
+    .hero p { font-size: 18px; margin-bottom: 25px; max-width: 600px; }
+
+    .btn-primary {
+      background: var(--secondary); color: #000; padding: 12px 30px;
+      text-decoration: none; font-weight: 700; border-radius: 4px; transition: 0.3s;
+    }
+    .btn-primary:hover { background: #b89628; }
+
+    /* ==== Collection / Product Grid ==== */
+    .collection { padding: 60px 5%; }
+    .collection h2 {
+      text-align: center; color: var(--primary);
+      font-size: 30px; margin-bottom: 8px;
+    }
+    .collection .subtitle {
+      text-align: center; color: #666;
+      margin-bottom: 40px; font-size: 15px;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 25px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .product-card {
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 22px rgba(0,0,0,0.15);
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      background: #eee;
+    }
+
+    .product-info { padding: 15px; flex: 1; display: flex; flex-direction: column; }
+    .product-info h3 {
+      font-size: 17px; color: var(--text);
+      margin-bottom: 8px; line-height: 1.4;
+    }
+    .product-price {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 20px;
+      margin-bottom: 12px;
+    }
+
+    .wa-btn {
+      background: #25D366;
+      color: #fff;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      transition: background 0.25s ease;
+      margin-top: auto;
+    }
+    .wa-btn:hover { background: #1ebe5b; }
+    .wa-btn img { width: 20px; height: 20px; }
+
+    /* Floating WhatsApp */
+    .floating-wa {
+      position: fixed; bottom: 25px; right: 25px;
+      background-color: #25D366; color: white;
+      border-radius: 50px; padding: 12px 20px;
+      display: flex; align-items: center; gap: 10px;
+      box-shadow: 2px 5px 15px rgba(0,0,0,0.3);
+      text-decoration: none; font-weight: 600;
+      z-index: 1000; transition: transform 0.3s ease;
+    }
+    .floating-wa:hover { transform: scale(1.05); }
+
+    /* Footer */
+    footer {
+      background: var(--primary); color: #fff;
+      text-align: center; padding: 25px 15px; font-size: 14px;
+    }
+    footer a { color: var(--secondary); text-decoration: none; }
+
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 28px; }
+      .hero p { font-size: 15px; }
+      .collection h2 { font-size: 24px; }
+      .floating-wa span { display: none; }
+      .floating-wa { padding: 15px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="announcement">
+    উৎসবের বিশেষ কালেকশনে ফ্রি ডেলিভারি! কল বা হোয়াটসঅ্যাপ করুন: 01306913050
+  </div>
+
+  <header>
+    <div class="logo">ময়নামতি শাড়ি ঘর</div>
+    <nav>
+      <a href="tel:01306913050" style="color: var(--primary); text-decoration: none; font-weight: bold;">📞 01306913050</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>ঐতিহ্য ও আভিজাত্যের বুনন</h1>
+    <p>উৎসব কিংবা বিশেষ দিনে, নিজেকে সাজান খাঁটি জামদানি ও বেনারসির রাজকীয় ছোঁয়ায়।</p>
+    <a href="#collection" class="btn-primary">কালেকশন দেখুন</a>
+  </section>
+
+  <!-- Collection Grid -->
+  <section id="collection" class="collection">
+    <h2>আমাদের কালেকশন</h2>
+    <p class="subtitle">পছন্দের শাড়িতে ক্লিক করে সরাসরি হোয়াটসঅ্যাপে অর্ডার করুন</p>
+    <div class="product-grid" id="productGrid"></div>
+  </section>
+
+  <footer>
+    © ২০২৫ ময়নামতি শাড়ি ঘর | যোগাযোগ:
+    <a href="tel:01306913050">01306913050</a>
+  </footer>
+
+  <!-- Floating WhatsApp -->
+  <a href="https://wa.me/8801306913050?text=%E0%A6%B9%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A7%8B%20%E0%A6%AE%E0%A6%AF%E0%A6%B0%E0%A6%A8%E0%A6%BE%E0%A6%AE%E0%A6%A4%E0%A6%BF%20%E0%A6%B6%E0%A6%BE%E0%A6%B0%E0%A6%BF%20%E0%A6%98%E0%A6%B0"
+     class="floating-wa" target="_blank">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+      <path d="M12.012 2c-5.506 0-9.989 4.478-9.99 9.984 0 1.764.459 3.487 1.333 5.006l-1.417 5.176 5.298-1.39c1.467.8 3.12 1.222 4.773 1.223h.004c5.505 0 9.988-4.478 9.989-9.985 0-2.667-1.037-5.176-2.922-7.062a9.927 9.927 0 0 0-7.062-2.952z"/>
+    </svg>
+    <span>হোয়াটসঅ্যাপে অর্ডার করুন</span>
+  </a>
+
+  <script>
+    /* ============================================================
+       📌 শাড়ি যোগ করার নিয়ম:
+       নিচের products অ্যারেতে নতুন অবজেক্ট যোগ করুন।
+       { name: 'শাড়ির নাম', price: 3500, image: 'ছবির লিংক' }
+       একই দামের শাড়ি একই কার্ড-ডিজাইনে দেখাবে।
+       ============================================================ */
+    const products = [
+      {
+        name: 'খাঁটি ঢাকাই জামদানি শাড়ি',
+        price: 3500,
+        image: 'https://picsum.photos/seed/jamdani1/600/800'
+      },
+      {
+        name: 'বেনারসি সিল্ক শাড়ি',
+        price: 3500,
+        image: 'https://picsum.photos/seed/benarasi2/600/800'
+      },
+      {
+        name: 'হাফ সিল্ক জামদানি',
+        price: 3500,
+        image: 'https://picsum.photos/seed/jamdani3/600/800'
+      },
+      {
+        name: 'কাতান সিল্ক শাড়ি',
+        price: 4500,
+        image: 'https://picsum.photos/seed/katansilk4/600/800'
+      },
+      {
+        name: 'টাঙ্গাইল তাঁতের শাড়ি',
+        price: 2500,
+        image: 'https://picsum.photos/seed/tangail5/600/800'
+      },
+      {
+        name: 'মসলিন কটন শাড়ি',
+        price: 2500,
+        image: 'https://picsum.photos/seed/muslin6/600/800'
+      }
+    ];
+
+    const PHONE = '01306913050'; // আপনার নম্বর এখানে বদলান
+
+    function renderProducts() {
+      const grid = document.getElementById('productGrid');
+      grid.innerHTML = products.map((p, i) => `
+        <div class="product-card">
+          <img src="${p.image}" alt="${p.name}" loading="lazy">
+          <div class="product-info">
+            <h3>${p.name}</h3>
+            <div class="product-price">৳${p.price.toLocaleString('bn-BD')}</div>
+            <button class="wa-btn" onclick="orderOnWhatsApp('${p.name.replace(/'/g, "\\'")}', '${p.price}')">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+              হোয়াটসঅ্যাপে অর্ডার করুন
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function orderOnWhatsApp(productName, price) {
+      const currentUrl = window.location.href;
+      const message = `হ্যালো "ময়নামতি শাড়ি ঘর", আমি এই শাড়িটি অর্ডার করতে চাই:\n\n` +
+                      `📌 *প্রোডাক্ট:* ${productName}\n` +
+                      `💰 *মূল্য:* ৳${price}\n` +
+                      `🔗 *লিংক:* ${currentUrl}\n\n` +
+                      `অনুগ্রহ করে ডেলিভারি প্রক্রিয়াটি নিশ্চিত করুন।`;
+      const encoded = encodeURIComponent(message);
+      window.open(`https://wa.me/88${PHONE}?text=${encoded}`, '_blank');
+    }
+
+    renderProducts();
+  </script>
+</body>
+</html>
