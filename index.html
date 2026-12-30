@@ -44,7 +44,7 @@
     }
     .btn-primary:hover { background: #b89628; }
 
-    /* ==== Collection / Product Grid ==== */
+    /* Collection Grid */
     .collection { padding: 60px 5%; }
     .collection h2 {
       text-align: center; color: var(--primary);
@@ -79,9 +79,9 @@
 
     .product-card img {
       width: 100%;
-      height: 300px;
+      height: 320px;
       object-fit: cover;
-      background: #eee;
+      background: #f2f2f2;
     }
 
     .product-info { padding: 15px; flex: 1; display: flex; flex-direction: column; }
@@ -124,7 +124,6 @@
     }
     .floating-wa:hover { transform: scale(1.05); }
 
-    /* Footer */
     footer {
       background: var(--primary); color: #fff;
       text-align: center; padding: 25px 15px; font-size: 14px;
@@ -182,55 +181,71 @@
 
   <script>
     /* ============================================================
-       📌 শাড়ি যোগ করার নিয়ম:
-       নিচের products অ্যারেতে নতুন অবজেক্ট যোগ করুন।
-       { name: 'শাড়ির নাম', price: 3500, image: 'ছবির লিংক' }
-       একই দামের শাড়ি একই কার্ড-ডিজাইনে দেখাবে।
+       📌 আপনার স্ক্রিনশট অনুযায়ী images ফোল্ডারের ৯টি ছবি যুক্ত করা হয়েছে।
+       সব ছবি root ডিরেক্টরির "images/" ফোল্ডার থেকে নেওয়া হবে।
        ============================================================ */
     const products = [
+      // ---- Indian Fendi Silk Saree Collection (৳2800) ----
       {
-        name: 'খাঁটি ঢাকাই জামদানি শাড়ি',
-        price: 3500,
-        image: 'https://picsum.photos/seed/jamdani1/600/800'
+        name: 'Indian Fendi Silk Saree Collection',
+        price: 2800,
+        image: 'images/1787162441_L_1.jpeg'
       },
       {
-        name: 'বেনারসি সিল্ক শাড়ি',
-        price: 3500,
-        image: 'https://picsum.photos/seed/benarasi2/600/800'
+        name: 'Indian Fendi Silk Saree Collection',
+        price: 2800,
+        image: 'images/1787162441_L_2.jpeg'
       },
       {
-        name: 'হাফ সিল্ক জামদানি',
-        price: 3500,
-        image: 'https://picsum.photos/seed/jamdani3/600/800'
+        name: 'Indian Fendi Silk Saree Collection',
+        price: 2800,
+        image: 'images/1787162441_L_3.jpeg'
       },
       {
-        name: 'কাতান সিল্ক শাড়ি',
-        price: 4500,
-        image: 'https://picsum.photos/seed/katansilk4/600/800'
+        name: 'Indian Fendi Silk Saree Collection',
+        price: 2800,
+        image: 'images/1787162441_L_9.jpeg'
       },
       {
-        name: 'টাঙ্গাইল তাঁতের শাড়ি',
-        price: 2500,
-        image: 'https://picsum.photos/seed/tangail5/600/800'
+        name: 'Indian Fendi Silk Saree Collection',
+        price: 2800,
+        image: 'images/1787162967_L_1.jpeg'
       },
       {
-        name: 'মসলিন কটন শাড়ি',
-        price: 2500,
-        image: 'https://picsum.photos/seed/muslin6/600/800'
+        name: 'Indian Fendi Silk Saree Collection',
+        price: 2800,
+        image: 'images/1787162967_L_2.jpeg'
+      },
+
+      // ---- Indian Tuba Lama Silk saree (শেষের ৩টি, ৳1250) ----
+      {
+        name: 'Indian Tuba Lama Silk saree',
+        price: 1250,
+        image: 'images/1787848335_L_1.jpeg'
+      },
+      {
+        name: 'Indian Tuba Lama Silk saree',
+        price: 1250,
+        image: 'images/1787848335_L_2-1.jpeg'
+      },
+      {
+        name: 'Indian Tuba Lama Silk saree',
+        price: 1250,
+        image: 'images/1787848335_L_3.jpeg'
       }
     ];
 
-    const PHONE = '01306913050'; // আপনার নম্বর এখানে বদলান
+    const PHONE = '01306913050';
 
     function renderProducts() {
       const grid = document.getElementById('productGrid');
-      grid.innerHTML = products.map((p, i) => `
+      grid.innerHTML = products.map((p) => `
         <div class="product-card">
           <img src="${p.image}" alt="${p.name}" loading="lazy">
           <div class="product-info">
             <h3>${p.name}</h3>
             <div class="product-price">৳${p.price.toLocaleString('bn-BD')}</div>
-            <button class="wa-btn" onclick="orderOnWhatsApp('${p.name.replace(/'/g, "\\'")}', '${p.price}')">
+            <button class="wa-btn" onclick="orderOnWhatsApp('${p.name.replace(/'/g, "\\'")}', '${p.price}', '${p.image}')">
               <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
               হোয়াটসঅ্যাপে অর্ডার করুন
             </button>
@@ -239,13 +254,17 @@
       `).join('');
     }
 
-    function orderOnWhatsApp(productName, price) {
+    function orderOnWhatsApp(productName, price, imagePath) {
       const currentUrl = window.location.href;
+      const imageUrl = new URL(imagePath, currentUrl).href;
+
       const message = `হ্যালো "ময়নামতি শাড়ি ঘর", আমি এই শাড়িটি অর্ডার করতে চাই:\n\n` +
                       `📌 *প্রোডাক্ট:* ${productName}\n` +
                       `💰 *মূল্য:* ৳${price}\n` +
-                      `🔗 *লিংক:* ${currentUrl}\n\n` +
+                      `🖼️ *ছবির লিংক:* ${imageUrl}\n` +
+                      `🔗 *ওয়েবসাইট:* ${currentUrl}\n\n` +
                       `অনুগ্রহ করে ডেলিভারি প্রক্রিয়াটি নিশ্চিত করুন।`;
+
       const encoded = encodeURIComponent(message);
       window.open(`https://wa.me/88${PHONE}?text=${encoded}`, '_blank');
     }
